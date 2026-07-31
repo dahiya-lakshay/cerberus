@@ -167,7 +167,7 @@ curl -X POST http://localhost:8080/api/admin/floors/3/spots \
   -d '{"spotType": "MEDIUM", "count": 10}'
 ```
 
-## Talking points to rehearse before an interview
+## Some Insights!
 
 1. **Why single-table inheritance for `Vehicle`?** Subclasses add no new columns, only
    behaviour — `JOINED` inheritance would cost an extra join on every read for no benefit.
