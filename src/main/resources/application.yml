@@ -1,0 +1,44 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: parking-lot-system
+
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:parking_lot}
+    username: ${DB_USER:parking_user}
+    password: ${DB_PASSWORD:parking_pass}
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      # Flyway owns schema creation/changes — Hibernate only validates
+      # that entities match what Flyway created. This is the safe,
+      # production-appropriate pairing (never use create/update together
+      # with Flyway).
+      ddl-auto: validate
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+        jdbc:
+          time_zone: UTC
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+
+# Custom application config
+parking:
+  pricing:
+    # "hourly"     -> flat rate per hour for every vehicle (HourlyPricingStrategy)
+    # "vehicleType" -> per-vehicle-type rate looked up from pricing_rules (VehicleTypePricingStrategy)
+    strategy: hourly
+    hourly-rate: 20.00
+
+logging:
+  level:
+    com.jtg.parkinglot: INFO
+    org.hibernate.SQL: WARN
